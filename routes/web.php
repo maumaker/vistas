@@ -2,9 +2,15 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController; // Importamos el controlador
-
+use App\Http\Controllers\ServicioController;
 // Redirección inicial
-Route::redirect('/', '/login');
+Route::redirect('/', '/inicio');
+//Route::redirect('/', '/login');
+
+Route::get('/inicio', function () {
+    return view('inicio');
+})->name('inicio');
+
 
 // 1. Ruta GET: Muestra el formulario HTML (La que hicimos antes)
 Route::get('/login', function () {
@@ -26,3 +32,10 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 // Rutas para el Registro
 Route::get('/usuarios/registro', [AuthController::class, 'showRegister'])->name('registro');
 Route::post('/usuarios/registro', [AuthController::class, 'register']);
+
+// Nueva sección de navegación
+Route::get('/alumnos', function () {
+    return view('alumnos.index');
+})->middleware('auth')->name('alumnos.index');
+
+Route::resource('servicios', ServicioController::class)->middleware('auth');

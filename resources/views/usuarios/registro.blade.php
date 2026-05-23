@@ -4,10 +4,14 @@
 
 @section('contenido')
     <h2>Crear una nueva cuenta</h2>
-    
-    <form action="/usuarios/registro" method="POST">
-        @csrf 
-        
+
+    <div style="margin-bottom: 20px; text-align: center;">
+        <img src="{{ asset('img/img2.jpg') }}" alt="Registro de usuario" style="max-width: 100%; height: auto; border-radius: 8px;">
+    </div>
+
+    <form action="/usuarios/registro" method="POST">   
+        @csrf
+
         <div>
             <label>Nombre Completo:</label><br>
             <input type="text" name="name" required value="{{ old('name') }}">
@@ -37,7 +41,7 @@
 
         <button type="submit">Registrarme</button>
     </form>
-    
+
     <br>
     <p><a href="/login">Volver al Login</a></p>
 @endsection
